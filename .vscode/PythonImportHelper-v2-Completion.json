@@ -1,0 +1,132 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "warnings",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "warnings",
+        "description": "warnings",
+        "detail": "warnings",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "matplotlib.pyplot",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "matplotlib.pyplot",
+        "description": "matplotlib.pyplot",
+        "detail": "matplotlib.pyplot",
+        "documentation": {}
+    },
+    {
+        "label": "StandardScaler",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "roc_auc_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "average_precision_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "train_test_split",
+        "importPath": "sklearn.model_selection",
+        "description": "sklearn.model_selection",
+        "isExtraImport": true,
+        "detail": "sklearn.model_selection",
+        "documentation": {}
+    },
+    {
+        "label": "load_or_generate_data",
+        "kind": 2,
+        "importPath": "fraud detection.src.train_autoencoder",
+        "description": "fraud detection.src.train_autoencoder",
+        "peekOfCode": "def load_or_generate_data():\n    \"\"\"Load dataset if exists, otherwise generate synthetic data.\"\"\"\n    if DATA_PATH.exists():\n        print(f\"Loading dataset from {DATA_PATH}\")\n        df = pd.read_csv(DATA_PATH)\n        # Kaggle creditcard.csv uses 'Class' column: 1 = fraud, 0 = normal\n        if 'Class' in df.columns:\n            X = df.drop(columns=['Class']).values\n            y = df['Class'].values\n        else:",
+        "detail": "fraud detection.src.train_autoencoder",
+        "documentation": {}
+    },
+    {
+        "label": "try_train_autoencoder",
+        "kind": 2,
+        "importPath": "fraud detection.src.train_autoencoder",
+        "description": "fraud detection.src.train_autoencoder",
+        "peekOfCode": "def try_train_autoencoder(X_train, X_test):\n    \"\"\"Attempt to train PyOD AutoEncoder; return scores and method used.\"\"\"\n    try:\n        # Import inside function to allow fallback if tensorflow/torch missing\n        from pyod.models.auto_encoder import AutoEncoder\n        # pyod AutoEncoder signature may use 'epoch_num' instead of 'epochs'\n        ae = AutoEncoder(epoch_num=30, batch_size=128, verbose=0)\n        ae.fit(X_train)\n        # PyOD returns decision_scores_ (higher = more abnormal)\n        test_scores = ae.decision_function(X_test)",
+        "detail": "fraud detection.src.train_autoencoder",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "fraud detection.src.train_autoencoder",
+        "description": "fraud detection.src.train_autoencoder",
+        "peekOfCode": "def main():\n    X, y = load_or_generate_data()\n    # Standardize features\n    scaler = StandardScaler()\n    Xs = scaler.fit_transform(X)\n    # Split; if labels exist, keep a test split that preserves class imbalance\n    if y is not None:\n        X_train, X_test, y_train, y_test = train_test_split(\n            Xs, y, test_size=0.2, stratify=y, random_state=42\n        )",
+        "detail": "fraud detection.src.train_autoencoder",
+        "documentation": {}
+    },
+    {
+        "label": "DATA_PATH",
+        "kind": 5,
+        "importPath": "fraud detection.src.train_autoencoder",
+        "description": "fraud detection.src.train_autoencoder",
+        "peekOfCode": "DATA_PATH = Path(__file__).resolve().parents[1] / \"data\" / \"creditcard.csv\"\nARTIFACTS = Path(__file__).resolve().parents[1] / \"artifacts\"\nARTIFACTS.mkdir(parents=True, exist_ok=True)\ndef load_or_generate_data():\n    \"\"\"Load dataset if exists, otherwise generate synthetic data.\"\"\"\n    if DATA_PATH.exists():\n        print(f\"Loading dataset from {DATA_PATH}\")\n        df = pd.read_csv(DATA_PATH)\n        # Kaggle creditcard.csv uses 'Class' column: 1 = fraud, 0 = normal\n        if 'Class' in df.columns:",
+        "detail": "fraud detection.src.train_autoencoder",
+        "documentation": {}
+    },
+    {
+        "label": "ARTIFACTS",
+        "kind": 5,
+        "importPath": "fraud detection.src.train_autoencoder",
+        "description": "fraud detection.src.train_autoencoder",
+        "peekOfCode": "ARTIFACTS = Path(__file__).resolve().parents[1] / \"artifacts\"\nARTIFACTS.mkdir(parents=True, exist_ok=True)\ndef load_or_generate_data():\n    \"\"\"Load dataset if exists, otherwise generate synthetic data.\"\"\"\n    if DATA_PATH.exists():\n        print(f\"Loading dataset from {DATA_PATH}\")\n        df = pd.read_csv(DATA_PATH)\n        # Kaggle creditcard.csv uses 'Class' column: 1 = fraud, 0 = normal\n        if 'Class' in df.columns:\n            X = df.drop(columns=['Class']).values",
+        "detail": "fraud detection.src.train_autoencoder",
+        "documentation": {}
+    }
+]
